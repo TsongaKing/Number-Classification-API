@@ -7,7 +7,6 @@
 
 A REST API that analyzes numbers and returns mathematical properties (prime, perfect, Armstrong, even/odd) with fun facts from [NumbersAPI](http://numbersapi.com/). Deployed on **Azure Spring Apps**.
 
-**Live Demo**: [https://your-app-name.azuremicroservices.io](https://your-app-name.azuremicroservices.io)  
 
 ---
 
@@ -156,19 +155,19 @@ GET /api/classify-number?number={number}
 ### Valid Requests
 ```bash
 # Armstrong + Odd
-curl "https://your-app-name.azuremicroservices.io/api/classify-number?number=371"
+curl "http://localhost:8080/api/classify-number?number=371"
 
 # Perfect + Even
-curl "https://your-app-name.azuremicroservices.io/api/classify-number?number=28"
+curl "http://localhost:8080/api/classify-number?number=28"
 
 # Prime
-curl "https://your-app-name.azuremicroservices.io/api/classify-number?number=7"
+curl "http://localhost:8080/api/classify-number?number=7"
 ```
 
 ### Invalid Requests
 ```bash
-curl "https://your-app-name.azuremicroservices.io/api/classify-number?number=3.14"
-curl "https://your-app-name.azuremicroservices.io/api/classify-number?number=abc"
+curl "http://localhost:8080/api/classify-number?number=3.14"
+curl "http://localhost:8080/api/classify-number?number=abc"
 ```
 
 ---
