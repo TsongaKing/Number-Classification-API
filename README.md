@@ -2,10 +2,10 @@
 
 [![Java Version](https://img.shields.io/badge/Java-17%2B-blue)](https://openjdk.org/projects/jdk/17/)
 [![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.2.2-brightgreen)](https://spring.io/projects/spring-boot)
-[![Azure](https://img.shields.io/badge/Deployment-Azure%20Spring%20Apps-0089D6)](https://azure.microsoft.com/en-us/products/spring-apps)
+[![Azure](https://img.shields.io/badge/Deployment-Azure%20App%20Service-0089D6)](https://azure.microsoft.com/en-us/products/app-service/web)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-A REST API that analyzes numbers and returns mathematical properties (prime, perfect, Armstrong, even/odd) with fun facts from [NumbersAPI](http://numbersapi.com/). Deployed on **Azure Spring Apps**.
+A REST API that analyzes numbers and returns mathematical properties (prime, perfect, Armstrong, even/odd) with fun facts from [NumbersAPI](http://numbersapi.com/). Deployed to **Azure App Service (Web App)** through a GitHub Actions pipeline.
 
 
 ---
@@ -32,7 +32,7 @@ A REST API that analyzes numbers and returns mathematical properties (prime, per
 
 ## Tech Stack 🛠️
 - **Backend**: Java 17, Spring Boot 3.2.2
-- **Cloud Deployment**: Azure Spring Apps
+- **Cloud Deployment**: Azure App Service (Web App), deployed by GitHub Actions
 - **Dependency Management**: Maven
 - **HTTP Client**: RestTemplate
 - **Testing**: JUnit 5, Mockito
@@ -103,50 +103,20 @@ GET /api/classify-number?number={number}
 
 ## Azure Deployment ☁️
 
-### Step 1: Prepare Azure Environment
-1. **Login to Azure CLI**:
-   ```bash
-   az login
-   ```
-2. **Install Azure Spring Apps Extension**:
-   ```bash
-   az extension add --name spring
-   ```
+The app is deployed to an **Azure App Service Web App** (`NumberClassificationAPI`) by the GitHub Actions workflow in [`.github/workflows/master_numberclassificationapi.yml`](.github/workflows/master_numberclassificationapi.yml).
 
-### Step 2: Create Azure Resources
-1. **Create a Resource Group**:
-   ```bash
-   az group create --name your-resource-group --location eastus
-   ```
-2. **Create an Azure Spring Apps Instance**:
-   ```bash
-   az spring create --name your-spring-apps-service --resource-group your-resource-group --location eastus
-   ```
+### How the pipeline works
+1. **Trigger**: every push to `master`, or a manual run from the Actions tab.
+2. **Build job** (Windows runner): sets up Java 17 (Microsoft build), runs `mvn clean install`, and uploads the built JAR as an artifact.
+3. **Deploy job**: downloads the JAR, signs in to Azure with OpenID Connect (the workflow requests a short-lived token, so no Azure password or publish profile is stored in the repo), then deploys the JAR to the Web App's Production slot with `azure/webapps-deploy`.
 
-### Step 3: Deploy the Application
-1. **Build the JAR**:
-   ```bash
-   mvn clean package -DskipTests
-   ```
-2. **Deploy to Azure Spring Apps**:
-   ```bash
-   az spring app deploy \
-       --name number-classification-api \
-       --resource-group your-resource-group \
-       --service your-spring-apps-service \
-       --runtime-version Java_17 \
-       --artifact-path target/number-classification-api-1.0-SNAPSHOT.jar
-   ```
+### Secrets the workflow needs
+The Azure sign-in uses three repository secrets, created when the Web App's deployment was connected to GitHub: the client ID, tenant ID and subscription ID of the Azure identity that is allowed to deploy.
 
-### Step 4: Access the Deployed API
-1. **Get the Public URL**:
-   ```bash
-   az spring app show --name number-classification-api --resource-group your-resource-group --service your-spring-apps-service --query properties.url
-   ```
-2. **Test the Live API**:
-   ```bash
-   curl "https://your-app-name.azuremicroservices.io/api/classify-number?number=371"
-   ```
+### Deploying your own copy
+1. Create a Java 17 Web App in Azure App Service.
+2. In the Web App's **Deployment Center**, connect your GitHub fork. Azure generates the workflow and the three secrets.
+3. Push to `master` and watch the run in the Actions tab.
 
 ---
 
