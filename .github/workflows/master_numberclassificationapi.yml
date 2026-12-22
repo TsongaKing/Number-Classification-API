@@ -3,10 +3,16 @@
 
 name: Build and deploy JAR app to Azure Web App - NumberClassificationAPI
 
+# Automatic deploys on every push to master are paused while the Azure
+# subscription behind the deploy identity is unavailable (each run failed at
+# "Login to Azure" with "No subscriptions found"). Start a deploy by hand from
+# the Actions tab once Azure is working again. To turn automatic deploys back
+# on, restore the push trigger:
+#
+#   push:
+#     branches:
+#       - master
 on:
-  push:
-    branches:
-      - master
   workflow_dispatch:
 
 jobs:
