@@ -106,7 +106,7 @@ GET /api/classify-number?number={number}
 The app is deployed to an **Azure App Service Web App** (`NumberClassificationAPI`) by the GitHub Actions workflow in [`.github/workflows/master_numberclassificationapi.yml`](.github/workflows/master_numberclassificationapi.yml).
 
 ### How the pipeline works
-1. **Trigger**: every push to `master`, or a manual run from the Actions tab.
+1. **Trigger**: a manual run from the Actions tab (**Run workflow**). Automatic deploys on every push to `master` are paused for now; see the comment at the top of the workflow file to turn them back on.
 2. **Build job** (Windows runner): sets up Java 17 (Microsoft build), runs `mvn clean install`, and uploads the built JAR as an artifact.
 3. **Deploy job**: downloads the JAR, signs in to Azure with OpenID Connect (the workflow requests a short-lived token, so no Azure password or publish profile is stored in the repo), then deploys the JAR to the Web App's Production slot with `azure/webapps-deploy`.
 
@@ -116,7 +116,7 @@ The Azure sign-in uses three repository secrets, created when the Web App's depl
 ### Deploying your own copy
 1. Create a Java 17 Web App in Azure App Service.
 2. In the Web App's **Deployment Center**, connect your GitHub fork. Azure generates the workflow and the three secrets.
-3. Push to `master` and watch the run in the Actions tab.
+3. Start the workflow from the Actions tab and watch the run.
 
 ---
 
