@@ -2,10 +2,10 @@
 
 [![Java Version](https://img.shields.io/badge/Java-17%2B-blue)](https://openjdk.org/projects/jdk/17/)
 [![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.2.2-brightgreen)](https://spring.io/projects/spring-boot)
-[![Azure](https://img.shields.io/badge/Deployment-Azure%20App%20Service-0089D6)](https://azure.microsoft.com/en-us/products/app-service/web)
+[![Azure](https://img.shields.io/badge/Deployment-Azure%20App%20Service%20%28paused%29-lightgrey)](https://azure.microsoft.com/en-us/products/app-service/web)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-A REST API that analyzes numbers and returns mathematical properties (prime, perfect, Armstrong, even/odd) with fun facts from [NumbersAPI](http://numbersapi.com/). Deployed to **Azure App Service (Web App)** through a GitHub Actions pipeline.
+A REST API that analyzes numbers and returns mathematical properties (prime, perfect, Armstrong, even/odd) with fun facts from [NumbersAPI](http://numbersapi.com/). Built to deploy to **Azure App Service (Web App)** through a GitHub Actions pipeline. The Azure deployment is paused for now, so there is no live instance: run it locally with the steps in [Getting Started](#getting-started-).
 
 
 ---
@@ -32,7 +32,7 @@ A REST API that analyzes numbers and returns mathematical properties (prime, per
 
 ## Tech Stack 🛠️
 - **Backend**: Java 17, Spring Boot 3.2.2
-- **Cloud Deployment**: Azure App Service (Web App), deployed by GitHub Actions
+- **Cloud Deployment**: Azure App Service (Web App), deployed by GitHub Actions (paused for now)
 - **Dependency Management**: Maven
 - **HTTP Client**: RestTemplate
 - **Testing**: JUnit 5, Mockito
@@ -103,7 +103,9 @@ GET /api/classify-number?number={number}
 
 ## Azure Deployment ☁️
 
-The app is deployed to an **Azure App Service Web App** (`NumberClassificationAPI`) by the GitHub Actions workflow in [`.github/workflows/master_numberclassificationapi.yml`](.github/workflows/master_numberclassificationapi.yml).
+The app deploys to an **Azure App Service Web App** (`NumberClassificationAPI`) through the GitHub Actions workflow in [`.github/workflows/master_numberclassificationapi.yml`](.github/workflows/master_numberclassificationapi.yml).
+
+> **Status:** the Azure deployment is paused for now, so there is no live instance. To try the API, run it locally with the steps in [Getting Started](#getting-started-).
 
 ### How the pipeline works
 1. **Trigger**: a manual run from the Actions tab (**Run workflow**). Automatic deploys on every push to `master` are paused for now; see the comment at the top of the workflow file to turn them back on.
